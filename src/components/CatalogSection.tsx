@@ -44,7 +44,7 @@ export function CatalogSection({
       id="shop"
       className="py-24 lg:py-32 bg-[#0A0A0A] border-b border-white/[0.08]"
     >
-      <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
+      <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
         {/* Clean Header + Minimal Filter Tabs */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-12 border-b border-white/10">
           <div>

@@ -13,16 +13,16 @@ export function HeroPager({ activeCategory, onSelectCategory }: HeroPagerProps) 
   return (
     <section
       id="top"
-      className="pt-28 pb-20 lg:pt-36 lg:pb-28 bg-[#0A0A0A] border-b border-white/[0.08]"
+      className="pt-32 pb-20 lg:pt-36 lg:pb-28 bg-[#0A0A0A] border-b border-white/[0.07]"
     >
-      <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
+      <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left: Clean editorial typography & restrained pager */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-12">
             <div className="space-y-6">
               <div className="flex items-center gap-3 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-white/45">
                 <span>{current.index}</span>
-                <span className="w-6 h-px bg-white/25" />
+                <span className="w-6 h-px bg-white/20" />
                 <span>{current.label}</span>
               </div>
 
@@ -44,7 +44,7 @@ export function HeroPager({ activeCategory, onSelectCategory }: HeroPagerProps) 
                 </button>
                 <a
                   href="#guidance"
-                  className="text-xs uppercase tracking-[0.16em] text-white/60 hover:text-white transition-colors"
+                  className="text-xs uppercase tracking-[0.16em] text-white/55 hover:text-white transition-colors"
                 >
                   Training Guidance
                 </a>
@@ -52,7 +52,7 @@ export function HeroPager({ activeCategory, onSelectCategory }: HeroPagerProps) 
             </div>
 
             {/* Clean horizontal pager */}
-            <div className="pt-8 border-t border-white/10">
+            <div className="pt-8 border-t border-white/[0.08]">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {PAGER_SLIDES.map((slide) => {
                   const active = slide.id === current.id;
@@ -92,16 +92,9 @@ export function HeroPager({ activeCategory, onSelectCategory }: HeroPagerProps) 
             </div>
           </div>
 
-          {/* Right: Modern pop architectural contrast frame (Image 2 influence, kept clean) */}
+          {/* Right: Clean monochrome photograph on the same unified dark background */}
           <div className="lg:col-span-7 relative flex items-center justify-center lg:justify-end">
-            {/* Clean stark-white architectural backing plane */}
-            <div
-              className="hidden sm:block absolute left-6 right-10 top-1/2 -translate-y-1/2 h-[58%] bg-[#F7F7F5]"
-              aria-hidden="true"
-            />
-
-            {/* Main photograph */}
-            <div className="relative z-10 w-full sm:w-[78%] aspect-[4/4.8] max-h-[600px] bg-[#141414] overflow-hidden group">
+            <div className="relative z-10 w-full sm:w-[82%] aspect-[4/4.6] max-h-[600px] bg-[#121212] border border-white/[0.08] overflow-hidden group">
               <img
                 key={current.image}
                 src={current.image}
@@ -112,7 +105,7 @@ export function HeroPager({ activeCategory, onSelectCategory }: HeroPagerProps) 
 
             {/* Subtle vertical brand mark on far right */}
             <div className="hidden xl:flex pl-5 items-center self-stretch">
-              <span className="writing-vertical font-mono-tech text-[10px] uppercase tracking-[0.26em] text-white/35">
+              <span className="writing-vertical font-mono-tech text-[10px] uppercase tracking-[0.26em] text-white/30">
                 MCLAURIN CO. — {current.index}
               </span>
             </div>

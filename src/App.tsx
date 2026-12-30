@@ -88,8 +88,8 @@ export function App() {
       </main>
 
       {/* Clean Minimal Footer */}
-      <footer className="bg-[#070707] py-20">
-        <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
+      <footer className="bg-[#0A0A0A] py-20">
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
             <div className="md:col-span-5 space-y-4">
               <div className="font-display font-bold text-3xl tracking-tight text-white">
