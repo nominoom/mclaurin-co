@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Plus, X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import {
   type CategoryKey,
   PAGER_SLIDES,
@@ -42,155 +42,107 @@ export function CatalogSection({
   return (
     <section
       id="shop"
-      className="py-20 lg:py-28 bg-[#0B0B0B] border-b border-white/10"
+      className="py-24 lg:py-32 bg-[#0A0A0A] border-b border-white/[0.08]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-        {/* Header + Synced Pager Tabs */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/10">
+      <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
+        {/* Clean Header + Minimal Filter Tabs */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-12 border-b border-white/10">
           <div>
-            <div className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-white/45 mb-3">
-              002 // Storefront Archive
+            <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-white/40 mb-3">
+              Collection
             </div>
-            <h2 className="font-display font-bold text-3xl sm:text-5xl tracking-tight text-white">
+            <h2 className="font-display font-semibold text-3xl sm:text-4xl tracking-tight text-white">
               {activeCategory === 'shop-all'
-                ? 'Shop All Goods'
+                ? 'All Products'
                 : PAGER_SLIDES.find((s) => s.id === activeCategory)?.label}
             </h2>
           </div>
 
-          {/* Filter Pager */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-6">
             {PAGER_SLIDES.map((slide) => {
               const isActive = activeCategory === slide.id;
-              const count =
-                slide.id === 'shop-all'
-                  ? PRODUCTS.length
-                  : PRODUCTS.filter((p) => p.category === slide.id).length;
-
               return (
                 <button
                   key={slide.id}
                   onClick={() => onSelectCategory(slide.id, false)}
-                  className={`px-4 py-2.5 border font-mono-tech text-[11px] uppercase tracking-[0.15em] transition-all cursor-pointer ${
+                  className={`pb-1.5 text-xs uppercase tracking-[0.14em] border-b transition-colors cursor-pointer ${
                     isActive
-                      ? 'bg-white text-black border-white font-semibold'
-                      : 'bg-transparent text-white/70 border-white/15 hover:border-white/45 hover:text-white'
+                      ? 'text-white border-white font-medium'
+                      : 'text-white/45 border-transparent hover:text-white/80'
                   }`}
                 >
-                  {slide.label}{' '}
-                  <span className={isActive ? 'text-black/55' : 'text-white/35'}>
-                    ({count})
-                  </span>
+                  {slide.label}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-10">
+        {/* Clean 3-column luxury product grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14 pt-14">
           {filteredProducts.map((product) => {
-            const currentSize = getSize(product);
             const isAdded = justAddedId === product.id;
 
             return (
-              <article
-                key={product.id}
-                className="group bg-[#111111] border border-white/10 hover:border-white/30 transition-all flex flex-col"
-              >
-                {/* Image */}
+              <article key={product.id} className="group flex flex-col">
                 <div
                   onClick={() => setQuickView(product)}
-                  className="relative aspect-[4/4.6] overflow-hidden bg-[#161616] cursor-pointer"
+                  className="relative aspect-[4/5] bg-[#131313] overflow-hidden cursor-pointer"
                 >
                   <img
                     src={product.image}
                     alt={product.name}
                     className="w-full h-full object-cover img-mono"
                   />
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
-                    <span className="bg-black/80 backdrop-blur-sm border border-white/15 px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.16em] text-white/80">
-                      {product.sku}
-                    </span>
-                    {product.tag && (
-                      <span className="bg-white text-black px-2.5 py-1 font-mono-tech text-[10px] font-semibold tracking-[0.16em]">
-                        {product.tag}
-                      </span>
-                    )}
-                  </div>
-                  <div className="absolute inset-x-0 bottom-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-black/85 backdrop-blur-md border-t border-white/15 flex items-center justify-between">
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-white/75">
-                      Inspect Specs
-                    </span>
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-white">
-                      Quick View +
-                    </span>
-                  </div>
-                </div>
 
-                {/* Details */}
-                <div className="p-5 flex-1 flex flex-col justify-between gap-5">
-                  <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-display font-semibold text-lg text-white leading-snug">
-                        {product.name}
-                      </h3>
-                      <span className="font-mono-tech text-sm font-medium text-white shrink-0">
-                        ${product.price}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-xs text-white/55 line-clamp-2 leading-relaxed">
-                      {product.description}
-                    </p>
-                  </div>
-
-                  {/* Size selector + Add button */}
-                  <div className="space-y-3 pt-4 border-t border-white/10">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {product.sizes.map((size) => {
-                        const active = currentSize === size;
-                        return (
-                          <button
-                            key={size}
-                            onClick={() =>
-                              setSelectedSizes((prev) => ({
-                                ...prev,
-                                [product.id]: size,
-                              }))
-                            }
-                            className={`px-2.5 py-1 font-mono-tech text-[10px] border transition-colors cursor-pointer ${
-                              active
-                                ? 'bg-white text-black border-white font-semibold'
-                                : 'border-white/15 text-white/65 hover:border-white/40 hover:text-white'
-                            }`}
-                          >
-                            {size}
-                          </button>
-                        );
-                      })}
-                    </div>
-
+                  {/* Subtle Quick Add bar on hover */}
+                  <div className="absolute inset-x-4 bottom-4 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 flex gap-2">
                     <button
-                      onClick={() => handleAdd(product)}
-                      className={`w-full py-3 font-mono-tech text-[11px] uppercase tracking-[0.18em] flex items-center justify-center gap-2 border transition-all cursor-pointer ${
-                        isAdded
-                          ? 'bg-white text-black border-white font-semibold'
-                          : 'bg-transparent text-white border-white/25 hover:bg-white hover:text-black hover:border-white'
-                      }`}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleAdd(product);
+                      }}
+                      className="flex-1 py-3 bg-white text-black text-[11px] uppercase tracking-[0.16em] font-medium hover:bg-white/90 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                     >
                       {isAdded ? (
                         <>
                           <Check className="w-3.5 h-3.5" />
-                          Added to Bag
+                          Added
                         </>
                       ) : (
-                        <>
-                          <Plus className="w-3.5 h-3.5" />
-                          Add to Bag — ${product.price}
-                        </>
+                        'Quick Add'
                       )}
                     </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setQuickView(product);
+                      }}
+                      className="px-4 py-3 bg-[#0A0A0A]/90 text-white text-[11px] uppercase tracking-[0.16em] border border-white/20 hover:border-white transition-colors cursor-pointer"
+                    >
+                      Details
+                    </button>
                   </div>
+                </div>
+
+                {/* Minimal Product Meta */}
+                <div className="pt-4 flex items-baseline justify-between gap-4">
+                  <div>
+                    <h3
+                      onClick={() => setQuickView(product)}
+                      className="text-[15px] font-medium text-white hover:text-white/80 cursor-pointer"
+                    >
+                      {product.name}
+                    </h3>
+                    <div className="mt-1 text-xs text-white/45 capitalize">
+                      {product.category}
+                    </div>
+                  </div>
+                  <span className="text-sm text-white/90 font-medium shrink-0">
+                    ${product.price}
+                  </span>
                 </div>
               </article>
             );
@@ -198,14 +150,14 @@ export function CatalogSection({
         </div>
       </div>
 
-      {/* Quick View Modal */}
+      {/* Clean Quick View Modal */}
       {quickView && (
         <div
           className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setQuickView(null)}
         >
           <div
-            className="bg-[#0F0F0F] border border-white/20 max-w-3xl w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden"
+            className="bg-[#0F0F0F] border border-white/15 max-w-3xl w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="aspect-[4/4.5] md:aspect-auto bg-[#161616]">
@@ -215,44 +167,36 @@ export function CatalogSection({
                 className="w-full h-full object-cover img-mono"
               />
             </div>
-            <div className="p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="p-7 sm:p-9 flex flex-col justify-between gap-8">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/50">
-                    {quickView.sku} · {quickView.category}
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/45">
+                    {quickView.sku}
                   </span>
                   <button
                     onClick={() => setQuickView(null)}
-                    className="p-1.5 text-white/60 hover:text-white border border-white/15 cursor-pointer"
-                    aria-label="Close quick view"
+                    className="p-1 text-white/55 hover:text-white cursor-pointer"
+                    aria-label="Close"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
-                <h3 className="mt-4 font-display font-bold text-2xl text-white">
+
+                <h3 className="mt-4 font-display font-semibold text-2xl text-white">
                   {quickView.name}
                 </h3>
-                <div className="mt-1 font-mono-tech text-lg text-white/90">
+                <div className="mt-1 text-base text-white/80">
                   ${quickView.price} USD
                 </div>
-                <p className="mt-4 text-sm text-white/65 leading-relaxed">
+                <p className="mt-4 text-sm text-white/60 leading-relaxed">
                   {quickView.description}
                 </p>
 
-                <div className="mt-5 pt-4 border-t border-white/10 space-y-2">
-                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/45">
-                    Technical Specs
-                  </div>
+                <ul className="mt-6 pt-5 border-t border-white/10 space-y-2 text-xs text-white/75">
                   {quickView.specs.map((spec) => (
-                    <div
-                      key={spec}
-                      className="text-xs text-white/80 flex items-center gap-2"
-                    >
-                      <span className="w-1 h-1 bg-white" />
-                      {spec}
-                    </div>
+                    <li key={spec}>— {spec}</li>
                   ))}
-                </div>
+                </ul>
               </div>
 
               <div className="space-y-4">
@@ -268,10 +212,10 @@ export function CatalogSection({
                             [quickView.id]: size,
                           }))
                         }
-                        className={`px-3 py-1.5 font-mono-tech text-xs border cursor-pointer ${
+                        className={`px-3.5 py-1.5 text-xs border transition-colors cursor-pointer ${
                           active
-                            ? 'bg-white text-black border-white font-semibold'
-                            : 'border-white/20 text-white/75 hover:border-white'
+                            ? 'bg-white text-black border-white font-medium'
+                            : 'border-white/20 text-white/70 hover:border-white'
                         }`}
                       >
                         {size}
@@ -285,7 +229,7 @@ export function CatalogSection({
                     handleAdd(quickView);
                     setQuickView(null);
                   }}
-                  className="w-full py-3.5 bg-white text-black font-mono-tech text-xs uppercase tracking-[0.18em] font-semibold hover:bg-white/90 transition-colors cursor-pointer"
+                  className="w-full py-3.5 bg-white text-black text-xs uppercase tracking-[0.16em] font-medium hover:bg-white/90 transition-colors cursor-pointer"
                 >
                   Add to Bag — ${quickView.price}
                 </button>

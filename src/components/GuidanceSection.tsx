@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUpRight, Check, X } from 'lucide-react';
+import { ArrowUpRight, Check, X } from 'lucide-react';
 import { GUIDANCE_PROGRAMS, type GuidanceProgram } from '../data/catalog';
 
 export function GuidanceSection() {
@@ -14,118 +14,70 @@ export function GuidanceSection() {
     goal: 'Strength & Hypertrophy',
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
   return (
     <section
       id="guidance"
-      className="relative py-20 lg:py-28 bg-[#F5F5F3] text-[#0A0A0A] bg-editorial-grid-light border-b border-black/15"
+      className="py-24 lg:py-32 bg-[#F7F7F5] text-[#0A0A0A]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-        {/* Top bar (echoing Image 2's stark white lower canvas) */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-black/15 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-black/55">
-          <span>MCLAURIN CO. // STRENGTH GUIDANCE</span>
-          <span className="hidden sm:inline">
-            PROGRAMMING · FORM AUDITS · 1-ON-1 COACHING
-          </span>
-          <span>— 03</span>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-12 items-start">
-          {/* Left: Bold monochrome photography + editorial callout */}
-          <div className="lg:col-span-6 space-y-6">
+      <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+          {/* Left: Editorial headline + single clean monochrome visual */}
+          <div className="lg:col-span-5 space-y-8">
             <div>
-              <h2 className="font-display font-bold text-4xl sm:text-6xl tracking-tight leading-[0.95] text-black">
-                Strength is a<br />
-                studied craft.
+              <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-black/45 mb-3">
+                Guidance
+              </div>
+              <h2 className="font-display font-semibold text-4xl sm:text-5xl tracking-tight leading-[1.04] text-black">
+                Structured strength, coached directly.
               </h2>
-              <p className="mt-5 text-sm sm:text-base text-black/65 max-w-lg leading-relaxed">
-                Equipment only amplifies the lifter. McLaurin Guidance delivers structured programming, biomechanical form breakdowns, and direct coaching built from real platform experience.
+              <p className="mt-5 text-[15px] text-black/60 leading-relaxed">
+                Programming, lift mechanics audits, and 1-on-1 coaching led by Emcee McLaurin — built for measurable progression.
               </p>
             </div>
 
-            <div className="relative bg-black border border-black overflow-hidden group">
+            <div className="overflow-hidden bg-black">
               <img
                 src="/images/guidance-training.jpg"
-                alt="Athlete mid-deadlift under architectural light bars"
-                className="w-full aspect-[16/10] object-cover img-mono opacity-90"
+                alt="Strength training session in monochrome studio"
+                className="w-full aspect-[4/3] object-cover img-mono"
               />
-              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-5 bg-gradient-to-t from-black/90 to-transparent flex items-end justify-between text-white">
-                <div>
-                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/60">
-                    Head Coach & Founder
-                  </div>
-                  <div className="font-display font-semibold text-lg">
-                    Emcee McLaurin · @emcee.mclaurin
-                  </div>
-                </div>
-                <a
-                  href="#socials"
-                  className="w-11 h-11 bg-white text-black flex items-center justify-center hover:bg-black hover:text-white border border-white transition-colors"
-                  aria-label="Scroll to Lifting Socials"
-                >
-                  <ArrowDown className="w-4 h-4" />
-                </a>
-              </div>
             </div>
           </div>
 
-          {/* Right: Interactive Program Selector */}
-          <div className="lg:col-span-6 space-y-4">
-            <div className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-black/50 mb-2">
-              Select a Guidance Track
-            </div>
-
+          {/* Right: Clean editorial accordion/list */}
+          <div className="lg:col-span-7 divide-y divide-black/15 border-y border-black/15">
             {GUIDANCE_PROGRAMS.map((prog) => {
               const active = selectedProgram.id === prog.id;
               return (
                 <div
                   key={prog.id}
                   onClick={() => setSelectedProgram(prog)}
-                  className={`p-6 border transition-all cursor-pointer ${
-                    active
-                      ? 'bg-[#0A0A0A] text-white border-[#0A0A0A] shadow-[8px_8px_0px_rgba(0,0,0,0.14)]'
-                      : 'bg-white text-black border-black/15 hover:border-black/50'
-                  }`}
+                  className="py-8 cursor-pointer group"
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-baseline justify-between gap-6">
                     <div>
-                      <div
-                        className={`font-mono-tech text-[10px] uppercase tracking-[0.2em] ${
-                          active ? 'text-white/55' : 'text-black/45'
-                        }`}
-                      >
-                        {prog.code} · {prog.cadence}
+                      <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-black/45">
+                        {prog.cadence}
                       </div>
-                      <h3 className="mt-1.5 font-display font-bold text-xl sm:text-2xl">
+                      <h3 className="mt-1.5 font-display font-semibold text-2xl text-black group-hover:opacity-75 transition-opacity">
                         {prog.title}
                       </h3>
                     </div>
-                    <div className="font-mono-tech text-sm font-semibold shrink-0">
+                    <div className="text-sm font-medium text-black shrink-0">
                       {prog.price}
                     </div>
                   </div>
 
-                  <p
-                    className={`mt-3 text-sm leading-relaxed ${
-                      active ? 'text-white/75' : 'text-black/65'
-                    }`}
-                  >
+                  <p className="mt-3 text-sm text-black/65 leading-relaxed max-w-xl">
                     {prog.focus}
                   </p>
 
                   {active && (
-                    <div className="mt-5 pt-5 border-t border-white/15 space-y-4">
-                      <ul className="space-y-2">
+                    <div className="mt-6 space-y-5">
+                      <ul className="space-y-2 text-sm text-black/80">
                         {prog.deliverables.map((d) => (
-                          <li
-                            key={d}
-                            className="text-xs sm:text-sm text-white/85 flex items-start gap-2.5"
-                          >
-                            <Check className="w-4 h-4 shrink-0 mt-0.5 text-white" />
+                          <li key={d} className="flex items-start gap-2.5">
+                            <span className="mt-2 w-1 h-1 rounded-full bg-black shrink-0" />
                             <span>{d}</span>
                           </li>
                         ))}
@@ -138,10 +90,10 @@ export function GuidanceSection() {
                           setSubmitted(false);
                           setApplyOpen(true);
                         }}
-                        className="inline-flex items-center gap-2 px-5 py-3 bg-white text-black font-mono-tech text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-white/90 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-black text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-black/85 transition-colors cursor-pointer"
                       >
-                        <span>Request {prog.code} Intake</span>
-                        <ArrowUpRight className="w-4 h-4" />
+                        <span>Apply for Coaching</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   )}
@@ -152,28 +104,28 @@ export function GuidanceSection() {
         </div>
       </div>
 
-      {/* Guidance Intake Modal */}
+      {/* Intake Modal */}
       {applyOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setApplyOpen(false)}
         >
           <div
-            className="bg-[#0A0A0A] text-white border border-white/20 max-w-md w-full p-6 sm:p-8"
+            className="bg-[#0A0A0A] text-white border border-white/15 max-w-md w-full p-7 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-4 border-b border-white/10">
+            <div className="flex items-center justify-between pb-5 border-b border-white/10">
               <div>
-                <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/50">
-                  Guidance Intake · {selectedProgram.code}
+                <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/45">
+                  Coaching Inquiry
                 </div>
-                <h3 className="font-display font-bold text-xl mt-1">
+                <h3 className="font-display font-semibold text-xl mt-1">
                   {selectedProgram.title}
                 </h3>
               </div>
               <button
                 onClick={() => setApplyOpen(false)}
-                className="p-1.5 border border-white/15 text-white/70 hover:text-white cursor-pointer"
+                className="p-1 text-white/60 hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -181,27 +133,33 @@ export function GuidanceSection() {
 
             {submitted ? (
               <div className="py-8 text-center space-y-4">
-                <div className="w-12 h-12 mx-auto bg-white text-black flex items-center justify-center">
-                  <Check className="w-6 h-6" />
+                <div className="w-11 h-11 mx-auto bg-white text-black flex items-center justify-center">
+                  <Check className="w-5 h-5" />
                 </div>
-                <h4 className="font-display font-bold text-xl">
-                  Intake Received
+                <h4 className="font-display font-semibold text-lg">
+                  Inquiry Sent
                 </h4>
-                <p className="text-sm text-white/65">
-                  Emcee & the McLaurin Co. coaching desk will reach out within 24 hours with your onboarding block.
+                <p className="text-sm text-white/60">
+                  We&apos;ll follow up within 24 hours with onboarding details.
                 </p>
                 <button
                   onClick={() => setApplyOpen(false)}
-                  className="mt-2 px-6 py-2.5 bg-white text-black font-mono-tech text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer"
+                  className="px-6 py-2.5 bg-white text-black text-xs uppercase tracking-[0.16em] font-medium cursor-pointer"
                 >
-                  Done
+                  Close
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setSubmitted(true);
+                }}
+                className="mt-6 space-y-4"
+              >
                 <div>
-                  <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-white/60 mb-1.5">
-                    Full Name
+                  <label className="block text-[11px] uppercase tracking-[0.14em] text-white/55 mb-1.5">
+                    Name
                   </label>
                   <input
                     required
@@ -210,13 +168,13 @@ export function GuidanceSection() {
                     onChange={(e) =>
                       setFormState((s) => ({ ...s, name: e.target.value }))
                     }
-                    placeholder="Jordan Vance"
+                    placeholder="Your name"
                     className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-white"
                   />
                 </div>
                 <div>
-                  <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-white/60 mb-1.5">
-                    Instagram Handle or Email
+                  <label className="block text-[11px] uppercase tracking-[0.14em] text-white/55 mb-1.5">
+                    Instagram or Email
                   </label>
                   <input
                     required
@@ -225,13 +183,13 @@ export function GuidanceSection() {
                     onChange={(e) =>
                       setFormState((s) => ({ ...s, instagram: e.target.value }))
                     }
-                    placeholder="@yourhandle"
+                    placeholder="@handle or email"
                     className="w-full px-3.5 py-2.5 bg-[#141414] border border-white/15 text-sm text-white focus:outline-none focus:border-white"
                   />
                 </div>
                 <div>
-                  <label className="block font-mono-tech text-[10px] uppercase tracking-[0.18em] text-white/60 mb-1.5">
-                    Primary Focus
+                  <label className="block text-[11px] uppercase tracking-[0.14em] text-white/55 mb-1.5">
+                    Focus
                   </label>
                   <select
                     value={formState.goal}
@@ -242,15 +200,15 @@ export function GuidanceSection() {
                   >
                     <option>Strength & Hypertrophy</option>
                     <option>Powerlifting Meet Prep</option>
-                    <option>Back & Compound Mechanics</option>
-                    <option>Athletic Speed & Power</option>
+                    <option>Lift Mechanics & Form</option>
+                    <option>Athletic Performance</option>
                   </select>
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-3 bg-white text-black font-mono-tech text-xs uppercase tracking-[0.18em] font-semibold hover:bg-white/90 transition-colors cursor-pointer"
+                  className="w-full py-3 bg-white text-black text-xs uppercase tracking-[0.16em] font-medium hover:bg-white/90 transition-colors cursor-pointer"
                 >
-                  Submit Intake — {selectedProgram.price}
+                  Submit — {selectedProgram.price}
                 </button>
               </form>
             )}

@@ -3,7 +3,6 @@ import { ArrowUpRight } from 'lucide-react';
 import { type CategoryKey, PAGER_SLIDES, type Product } from './data/catalog';
 import { Navbar } from './components/Navbar';
 import { HeroPager } from './components/HeroPager';
-import { EditorialBento } from './components/EditorialBento';
 import { CatalogSection } from './components/CatalogSection';
 import { GuidanceSection } from './components/GuidanceSection';
 import { SocialsSection } from './components/SocialsSection';
@@ -63,7 +62,7 @@ export function App() {
   const cartCount = cartItems.reduce((sum, i) => sum + i.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#080808] text-[#F5F5F3]">
+    <div className="min-h-screen bg-[#0A0A0A] text-[#F7F7F5]">
       <Navbar
         activeCategory={activeCategory}
         onSelectCategory={handleSelectCategory}
@@ -77,19 +76,6 @@ export function App() {
           onSelectCategory={handleSelectCategory}
         />
 
-        {/* Running Monochrome Ticker */}
-        <div className="border-b border-white/10 bg-white text-black py-3 overflow-hidden">
-          <div className="max-w-[1440px] mx-auto px-5 sm:px-8 flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-semibold">
-            <span>MCLAURIN CO. // SERIES 01</span>
-            <span className="hidden md:inline">•</span>
-            <span>EQUIPMENT · LIFESTYLE · ACCESSORIES · SHOP ALL</span>
-            <span className="hidden md:inline">•</span>
-            <span>GUIDANCE & LIFTING SOCIALS</span>
-          </div>
-        </div>
-
-        <EditorialBento onSelectCategory={handleSelectCategory} />
-
         <CatalogSection
           activeCategory={activeCategory}
           onSelectCategory={handleSelectCategory}
@@ -101,22 +87,22 @@ export function App() {
         <SocialsSection />
       </main>
 
-      {/* Architectural Monochrome Footer */}
-      <footer className="bg-[#050505] pt-20 pb-12">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
+      {/* Clean Minimal Footer */}
+      <footer className="bg-[#070707] py-20">
+        <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/10">
-            <div className="md:col-span-5 space-y-5">
-              <div className="font-display font-bold text-5xl sm:text-6xl tracking-tight text-white">
-                mclaurin<span className="text-white/35">.</span>
+            <div className="md:col-span-5 space-y-4">
+              <div className="font-display font-bold text-3xl tracking-tight text-white">
+                mclaurin.
               </div>
-              <p className="text-sm text-white/55 max-w-sm leading-relaxed">
-                Weightlifting hardware, monochrome athletic lifestyle, training guidance, and community socials built by Emcee McLaurin.
+              <p className="text-sm text-white/50 max-w-xs leading-relaxed">
+                Weightlifting equipment, lifestyle essentials, training guidance, and lifting socials.
               </p>
               <a
                 href="https://www.instagram.com/emcee.mclaurin/"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.16em] text-white/80 hover:text-white"
+                className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-white/75 hover:text-white pt-1"
               >
                 <span>@emcee.mclaurin</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -124,17 +110,17 @@ export function App() {
             </div>
 
             <div className="md:col-span-3 space-y-3">
-              <div className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-white/40">
-                Shop Pager
+              <div className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                Shop
               </div>
               <ul className="space-y-2.5">
                 {PAGER_SLIDES.map((s) => (
                   <li key={s.id}>
                     <button
                       onClick={() => handleSelectCategory(s.id, true)}
-                      className="font-mono-tech text-xs uppercase tracking-[0.14em] text-white/70 hover:text-white transition-colors cursor-pointer"
+                      className="text-sm text-white/65 hover:text-white transition-colors cursor-pointer"
                     >
-                      {s.index} — {s.label}
+                      {s.label}
                     </button>
                   </li>
                 ))}
@@ -142,15 +128,15 @@ export function App() {
             </div>
 
             <div className="md:col-span-4 space-y-4">
-              <div className="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-white/40">
-                Drop Dispatch & Social Invites
+              <div className="text-[11px] uppercase tracking-[0.18em] text-white/40">
+                Updates
               </div>
-              <p className="text-xs text-white/55 leading-relaxed">
-                Early access to small-batch equipment runs and Saturday lifting social locations.
+              <p className="text-sm text-white/50">
+                Early access to restocks and lifting social announcements.
               </p>
               {subscribed ? (
-                <div className="px-4 py-3 border border-white/25 bg-white/[0.04] font-mono-tech text-xs uppercase tracking-[0.16em] text-white">
-                  You&apos;re on the dispatch list.
+                <div className="text-sm text-white">
+                  Subscribed. We&apos;ll keep you posted.
                 </div>
               ) : (
                 <form
@@ -158,19 +144,19 @@ export function App() {
                     e.preventDefault();
                     if (newsletterEmail.trim()) setSubscribed(true);
                   }}
-                  className="flex"
+                  className="flex border-b border-white/25 focus-within:border-white pb-2"
                 >
                   <input
                     type="email"
                     required
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
-                    placeholder="you@domain.com"
-                    className="flex-1 px-3.5 py-2.5 bg-[#111111] border border-white/15 text-xs text-white focus:outline-none focus:border-white"
+                    placeholder="Email address"
+                    className="flex-1 bg-transparent text-sm text-white placeholder:text-white/35 focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="px-5 py-2.5 bg-white text-black font-mono-tech text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-white/90 transition-colors cursor-pointer"
+                    className="text-xs uppercase tracking-[0.16em] text-white/80 hover:text-white cursor-pointer pl-4"
                   >
                     Join
                   </button>
@@ -179,9 +165,9 @@ export function App() {
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/40">
-            <span>2026 · MCLAURIN CO.</span>
-            <span>ALL RIGHTS RESERVED</span>
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/35">
+            <span>© 2026 McLaurin Co.</span>
+            <span>All rights reserved.</span>
           </div>
         </div>
       </footer>

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { type CategoryKey, PAGER_SLIDES } from '../data/catalog';
 
 interface HeroPagerProps {
@@ -13,173 +13,109 @@ export function HeroPager({ activeCategory, onSelectCategory }: HeroPagerProps) 
   return (
     <section
       id="top"
-      className="relative pt-24 pb-16 lg:pt-28 lg:pb-24 bg-[#080808] bg-editorial-grid overflow-hidden border-b border-white/10"
+      className="pt-28 pb-20 lg:pt-36 lg:pb-28 bg-[#0A0A0A] border-b border-white/[0.08]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8">
-        {/* Top micro-meta row (inspired by Image 2 top annotations) */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/10 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/45">
-          <div className="flex items-center gap-3">
-            <span className="inline-block w-2 h-2 bg-white" />
-            <span>MCLAURIN CO. // {current.tag}</span>
-          </div>
-          <div className="hidden md:block">{current.metaLeft}</div>
-          <div>{current.metaRight}</div>
-        </div>
-
-        {/* Main Asymmetric Modern Pop Layout (Image 2 geometry + Image 1 B&W palette) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-stretch pt-8 lg:pt-12">
-          {/* Left Column: Oversized wordmark + vertical index numeral + pager */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-10">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 border border-white/15 rounded-full font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/70 mb-6">
-                <span>DROP {current.index}</span>
-                <span className="text-white/30">•</span>
-                <span>EST. BY @EMCEE.MCLAURIN</span>
+      <div className="max-w-[1360px] mx-auto px-6 sm:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left: Clean editorial typography & restrained pager */}
+          <div className="lg:col-span-5 flex flex-col justify-between space-y-12">
+            <div className="space-y-6">
+              <div className="flex items-center gap-3 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-white/45">
+                <span>{current.index}</span>
+                <span className="w-6 h-px bg-white/25" />
+                <span>{current.label}</span>
               </div>
 
-              <h1 className="font-display font-bold text-6xl sm:text-7xl xl:text-[5.5rem] leading-[0.9] tracking-[-0.04em] text-white">
-                mclaurin<span className="text-white/35">.</span>
+              <h1 className="font-display font-semibold text-5xl sm:text-6xl xl:text-[4.25rem] leading-[1.02] tracking-[-0.03em] text-white">
+                {current.headline}
               </h1>
 
-              <p className="mt-6 font-display text-2xl sm:text-3xl font-medium leading-tight tracking-tight text-white/95 max-w-md">
-                {current.headline}
-              </p>
-
-              <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-white/60 max-w-md">
+              <p className="text-[15px] leading-relaxed text-white/55 max-w-md">
                 {current.subline}
               </p>
 
-              {/* Highlight tags */}
-              <div className="mt-6 flex flex-wrap gap-2">
-                {current.highlights.map((item) => (
-                  <span
-                    key={item}
-                    className="px-3 py-1 bg-white/[0.04] border border-white/10 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-white/75"
-                  >
-                    {item}
-                  </span>
-                ))}
+              <div className="pt-2 flex flex-wrap items-center gap-6">
+                <button
+                  onClick={() => onSelectCategory(current.id, true)}
+                  className="inline-flex items-center gap-3 px-7 py-3.5 bg-white text-black text-xs uppercase tracking-[0.16em] font-medium hover:bg-white/90 transition-colors cursor-pointer"
+                >
+                  <span>Shop {current.label}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <a
+                  href="#guidance"
+                  className="text-xs uppercase tracking-[0.16em] text-white/60 hover:text-white transition-colors"
+                >
+                  Training Guidance
+                </a>
               </div>
             </div>
 
-            {/* Bottom-Left: Oversized vertical 001 counter + Interactive Category Pager */}
-            <div className="flex items-end justify-between gap-6 pt-6 border-t border-white/10">
-              {/* Oversized rotated numeral (signature element from Image 2) */}
-              <div className="select-none leading-none">
-                <span className="font-display font-bold text-6xl sm:text-7xl tracking-tighter text-white/90 writing-vertical-rl-flip block h-24 sm:h-28">
-                  {current.index}
-                </span>
-              </div>
-
-              {/* Interactive 4-Page Pager Controls */}
-              <div className="flex-1 space-y-3">
-                <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/45">
-                  <span>Category Pager</span>
-                  <span>{current.index} / 004</span>
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  {PAGER_SLIDES.map((slide) => {
-                    const active = slide.id === current.id;
-                    return (
-                      <button
-                        key={slide.id}
-                        onClick={() => onSelectCategory(slide.id, false)}
-                        className={`group flex items-center justify-between px-3.5 py-2.5 border transition-all text-left cursor-pointer ${
+            {/* Clean horizontal pager */}
+            <div className="pt-8 border-t border-white/10">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                {PAGER_SLIDES.map((slide) => {
+                  const active = slide.id === current.id;
+                  return (
+                    <button
+                      key={slide.id}
+                      onClick={() => onSelectCategory(slide.id, false)}
+                      className="text-left group cursor-pointer"
+                    >
+                      <div
+                        className={`h-px mb-3 transition-colors ${
                           active
-                            ? 'bg-white text-black border-white'
-                            : 'bg-[#111111] text-white/75 border-white/10 hover:border-white/40 hover:text-white'
+                            ? 'bg-white'
+                            : 'bg-white/15 group-hover:bg-white/40'
+                        }`}
+                      />
+                      <div
+                        className={`font-mono-tech text-[10px] tracking-[0.16em] ${
+                          active ? 'text-white/70' : 'text-white/30'
                         }`}
                       >
-                        <span className="font-mono-tech text-[11px] uppercase tracking-[0.12em] font-medium">
-                          {slide.label}
-                        </span>
-                        <span
-                          className={`font-mono-tech text-[10px] ${
-                            active ? 'text-black/60' : 'text-white/35'
-                          }`}
-                        >
-                          {slide.index}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                        {slide.index}
+                      </div>
+                      <div
+                        className={`mt-1 text-xs uppercase tracking-[0.12em] transition-colors ${
+                          active
+                            ? 'text-white font-medium'
+                            : 'text-white/50 group-hover:text-white/80'
+                        }`}
+                      >
+                        {slide.label}
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
 
-          {/* Right Column: Modern Pop Geometric Stage (Image 2 pop band in pure B&W) */}
-          <div className="lg:col-span-7 relative min-h-[460px] sm:min-h-[560px] flex items-center justify-center">
-            {/* Stark white pop-out architectural horizontal band (B&W reinterpretation of Image 2's red block) */}
+          {/* Right: Modern pop architectural contrast frame (Image 2 influence, kept clean) */}
+          <div className="lg:col-span-7 relative flex items-center justify-center lg:justify-end">
+            {/* Clean stark-white architectural backing plane */}
             <div
-              className="absolute left-0 right-6 sm:right-12 top-1/2 -translate-y-1/2 h-[54%] bg-[#F5F5F3] transition-all duration-500"
+              className="hidden sm:block absolute left-6 right-10 top-1/2 -translate-y-1/2 h-[58%] bg-[#F7F7F5]"
               aria-hidden="true"
             />
 
-            {/* Vertical rotated caption on far right (Image 2 signature) */}
-            <div className="hidden sm:flex absolute right-0 top-6 bottom-6 items-start justify-center pointer-events-none">
-              <span className="writing-vertical font-mono-tech text-[10px] uppercase tracking-[0.26em] text-white/55">
-                {current.verticalCaption}
-              </span>
-            </div>
-
-            {/* Editorial Subject Frame */}
-            <div className="relative z-10 w-[86%] sm:w-[76%] aspect-[4/5] max-h-[580px] bg-[#111111] border border-white/20 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden group">
+            {/* Main photograph */}
+            <div className="relative z-10 w-full sm:w-[78%] aspect-[4/4.8] max-h-[600px] bg-[#141414] overflow-hidden group">
               <img
                 key={current.image}
                 src={current.image}
                 alt={current.imageAlt}
                 className="w-full h-full object-cover img-mono"
               />
-
-              {/* Subtle moody vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
-
-              {/* Top-left floating mini card (like Image 2 exhibition card) */}
-              <div className="absolute top-4 left-4 bg-black/80 backdrop-blur-md border border-white/15 px-3 py-2 flex items-center gap-3">
-                <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                <div>
-                  <div className="font-mono-tech text-[9px] uppercase tracking-[0.2em] text-white/50">
-                    Active View
-                  </div>
-                  <div className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-white">
-                    {current.label} — {current.index}
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom bar inside image frame */}
-              <div className="absolute bottom-0 inset-x-0 flex items-end justify-between p-4 sm:p-5">
-                <div className="text-white">
-                  <div className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-white/60">
-                    McLaurin Co. Archive
-                  </div>
-                  <div className="font-display text-lg sm:text-xl font-semibold">
-                    Explore {current.label}
-                  </div>
-                </div>
-
-                {/* Square high-contrast arrow CTA button (Image 2 signature) */}
-                <button
-                  onClick={() => onSelectCategory(current.id, true)}
-                  className="w-12 h-12 sm:w-14 sm:h-14 bg-white text-black hover:bg-black hover:text-white border border-white flex items-center justify-center transition-colors cursor-pointer"
-                  aria-label={`Shop ${current.label}`}
-                >
-                  <ArrowRight className="w-5 h-5" />
-                </button>
-              </div>
             </div>
 
-            {/* Secondary quick action badge bottom-left on the white pop band */}
-            <a
-              href="https://www.instagram.com/emcee.mclaurin/"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden sm:flex absolute left-4 bottom-8 z-20 items-center gap-2 bg-black text-white px-4 py-2.5 border border-white/20 hover:bg-white hover:text-black transition-colors font-mono-tech text-[10px] uppercase tracking-[0.16em]"
-            >
-              <span>@emcee.mclaurin</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            {/* Subtle vertical brand mark on far right */}
+            <div className="hidden xl:flex pl-5 items-center self-stretch">
+              <span className="writing-vertical font-mono-tech text-[10px] uppercase tracking-[0.26em] text-white/35">
+                MCLAURIN CO. — {current.index}
+              </span>
+            </div>
           </div>
         </div>
       </div>
